@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDPay</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f3f6f4;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .screen {
+      width: 100%;
+      max-width: 420px;
+      background: #f5f7f6;
+      padding: 44px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    /* Logo Card */
+    .logo-card {
+      width: 185px;
+      height: 185px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 42px;
+      padding: 14px;
+    }
+    .logo-graphic {
+      width: 96px;
+      height: 82px;
+      margin-bottom: 4px;
+    }
+    .brand-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+      margin: 0;
+      display: flex;
+      align-items: center;
+    }
+    .brand-dd {
+      background: linear-gradient(180deg, #ffce26 0%, #f56c16 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 #1f3b5c);
+    }
+    .brand-pay {
+      background: linear-gradient(180deg, #27d3f3 0%, #1665d8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 #1f3b5c);
+    }
+    .tagline {
+      margin: 4px 0 0;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 2.4px;
+      color: #1f2d3d;
+      text-transform: uppercase;
+    }
+
+    /* Pill Inputs */
+    .form-area {
+      width: 100%;
+    }
+    .pill-input {
+      width: 100%;
+      height: 54px;
+      background: #ffffff;
+      border: 1px solid #e6ece8;
+      border-radius: 999px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .pill-input svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .pill-input input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 16px;
+      color: #222;
+      background: transparent;
+    }
+    .pill-input input::placeholder {
+      color: #b7bec4;
+    }
+
+    /* Links & Checkboxes */
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 8px;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+    .register-link {
+      color: #128056;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #128056;
+      font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.8px solid #128056;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .radio-circle.checked::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #128056;
+    }
+    .agree-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .agree-row span {
+      color: #128056;
+      font-size: 14.5px;
+    }
+
+    /* Main Sign In Button */
+    .signin-btn {
+      width: 100%;
+      height: 54px;
+      border: none;
+      border-radius: 999px;
+      background: #128056;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(18, 128, 86, 0.25);
+    }
+    .signin-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Modal Backdrop & Box */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 375px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 26px 22px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      color: #2b2f36;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f3f5;
+      color: #555;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-desc {
+      margin: 0 0 10px;
+      color: #167c53;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .modal-phone {
+      margin: 0 0 18px;
+      color: #128056;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .otp-pill {
+      width: 100%;
+      height: 54px;
+      border: 1.5px solid #e5e9ec;
+      border-radius: 999px;
+      padding: 6px 6px 6px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .otp-pill svg {
+      width: 21px;
+      height: 21px;
+      color: #128056;
+      flex-shrink: 0;
+    }
+    .otp-pill input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 15.5px;
+      color: #222;
+      min-width: 0;
+    }
+    .otp-pill input::placeholder {
+      color: #b7bec4;
+    }
+    .send-pill-btn {
+      height: 40px;
+      min-width: 96px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 999px;
+      background: #128056;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .send-pill-btn.counting {
+      background: #94a1ad;
+      cursor: not-allowed;
+    }
+    .confirm-btn {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: 999px;
+      background: #128056;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <!-- DDPay Logo Card -->
+    <div class="logo-card">
+      <svg class="logo-graphic" viewBox="0 0 120 100" fill="none">
+        <defs>
+          <linearGradient id="walletGrad" x1="25" y1="25" x2="95" y2="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ff6b6b" />
+            <stop offset="50%" stop-color="#a855f7" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+          <linearGradient id="cardGrad" x1="40" y1="10" x2="90" y2="45" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#1d4ed8" />
+          </linearGradient>
+          <linearGradient id="swooshGrad" x1="10" y1="60" x2="110" y2="65" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2563eb" />
+            <stop offset="35%" stop-color="#10b981" />
+            <stop offset="70%" stop-color="#facc15" />
+            <stop offset="100%" stop-color="#ef4444" />
+          </linearGradient>
+        </defs>
+        <!-- Coins -->
+        <circle cx="32" cy="30" r="8" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+        <circle cx="94" cy="24" r="6" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+        <circle cx="88" cy="42" r="7" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+        <!-- Card -->
+        <rect x="42" y="14" width="44" height="30" rx="5" transform="rotate(-14 42 14)" fill="url(#cardGrad)" />
+        <rect x="46" y="21" width="38" height="5" transform="rotate(-14 46 21)" fill="#93c5fd" opacity="0.7" />
+        <!-- Wallet -->
+        <rect x="33" y="34" width="52" height="38" rx="9" fill="url(#walletGrad)" />
+        <rect x="68" y="47" width="20" height="13" rx="6" fill="#fde047" />
+        <circle cx="74" cy="53.5" r="2.5" fill="#92400e" />
+        <!-- Rainbow Swoosh -->
+        <path d="M16 54C12 72 42 84 74 78C98 73 108 58 102 46" stroke="url(#swooshGrad)" stroke-width="7" stroke-linecap="round" />
+      </svg>
+      <div class="brand-title">
+        <span class="brand-dd">DD</span><span class="brand-pay">Pay</span>
+      </div>
+      <p class="tagline">TAGLINE HERE</p>
+    </div>
+
+    <!-- Form Inputs -->
+    <div class="form-area">
+      <div class="pill-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#128056" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <input
+          id="phoneInput"
+          type="tel"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="Phone"
+        />
+      </div>
+
+      <div class="pill-input">
+        <svg viewBox="0 0 24 24" fill="#128056">
+          <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z" />
+        </svg>
+        <input id="passwordInput" type="password" placeholder="Password" />
+      </div>
+
+      <div class="pill-input">
+        <svg viewBox="0 0 24 24" fill="#128056">
+          <path d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+        </svg>
+        <input
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="6-Digit PIN"
+        />
+      </div>
+
+      <div class="row-between">
+        <a href="#" class="register-link">Register</a>
+        <div class="radio-label" id="rememberToggle">
+          <span class="radio-circle" id="rememberCircle"></span>
+          <span>Remember Me</span>
+        </div>
+      </div>
+
+      <div class="agree-row">
+        <div class="radio-label" id="agreeToggle">
+          <span class="radio-circle checked" id="agreeCircle"></span>
+          <span>Agree "User Privacy Agreement"</span>
+        </div>
+      </div>
+
+      <button type="button" id="signInBtn" class="signin-btn">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Login OTP Modal -->
+  <div id="otpModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Login OTP</h2>
+        <button type="button" id="closeModalBtn" class="close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <p class="modal-desc">
+        Tap Send to receive the OTP, then enter it to confirm this login.
+      </p>
+      <p id="modalPhoneText" class="modal-phone">OTP will be sent to +91</p>
+
+      <div class="otp-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+        <input
+          id="otpInput"
+          type="tel"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="Enter 6-digit"
+        />
+        <button type="button" id="sendOtpBtn" class="send-pill-btn">Send</button>
+      </div>
+
+      <button type="button" id="confirmOtpBtn" class="confirm-btn">Confirm</button>
+    </div>
+  </div>
+
+  <script>
+    const phoneInput = document.getElementById("phoneInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const pinInput = document.getElementById("pinInput");
+    const rememberToggle = document.getElementById("rememberToggle");
+    const rememberCircle = document.getElementById("rememberCircle");
+    const agreeToggle = document.getElementById("agreeToggle");
+    const agreeCircle = document.getElementById("agreeCircle");
+    const signInBtn = document.getElementById("signInBtn");
+
+    const otpModal = document.getElementById("otpModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalPhoneText = document.getElementById("modalPhoneText");
+    const otpInput = document.getElementById("otpInput");
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+    const confirmOtpBtn = document.getElementById("confirmOtpBtn");
+
+    let timerInterval = null;
+    let attemptsRemaining = 3;
+
+    // Only allow digits on numeric fields
+    [phoneInput, pinInput, otpInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        el.value = el.value.replace(/\D/g, "");
+      });
+    });
+
+    // Radio toggles
+    rememberToggle.addEventListener("click", () => {
+      rememberCircle.classList.toggle("checked");
+    });
+
+    agreeToggle.addEventListener("click", () => {
+      agreeCircle.classList.toggle("checked");
+    });
+
+    // Open OTP Modal on Sign In
+    signInBtn.addEventListener("click", () => {
+      const phone = phoneInput.value.trim();
+      const password = passwordInput.value.trim();
+      const pin = pinInput.value.trim();
+
+      if (phone.length !== 10) {
+        alert("Please enter a valid 10-digit phone number.");
+        return;
+      }
+      if (!password) {
+        alert("Please enter your password.");
+        return;
+      }
+      if (pin.length !== 6) {
+        alert("Please enter a 6-digit PIN.");
+        return;
+      }
+      if (!agreeCircle.classList.contains("checked")) {
+        alert('Please agree to "User Privacy Agreement".');
+        return;
+      }
+
+      attemptsRemaining = 3;
+      otpInput.value = "";
+      modalPhoneText.textContent = `OTP will be sent to +91 ${phone}`;
+      otpModal.classList.add("open");
+    });
+
+    // Close Modal
+    closeModalBtn.addEventListener("click", () => {
+      otpModal.classList.remove("open");
+    });
+
+    // Start 60s OTP Timer on Send
+    sendOtpBtn.addEventListener("click", () => {
+      if (timerInterval) return;
+
+      otpInput.focus();
+      let secondsLeft = 60;
+      sendOtpBtn.classList.add("counting");
+      sendOtpBtn.textContent = `${secondsLeft}s`;
+
+      timerInterval = setInterval(()
