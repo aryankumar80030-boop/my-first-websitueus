@@ -15,6 +15,7 @@
     .pill-input svg { width: 22px; height: 22px; flex-shrink: 0; }
     .pill-input input { border: none; outline: none; width: 100%; font-size: 16px; color: #222; background: transparent; }
     .pill-input input::placeholder { color: #b7bec4; }
+    .pin-masked { -webkit-text-security: disc; text-security: disc; letter-spacing: 2px; }
     .row-between { display: flex; justify-content: space-between; align-items: center; padding: 2px 8px; margin-bottom: 18px; font-size: 15px; }
     .register-link { color: #128056; text-decoration: underline; font-weight: 500; }
     .radio-label { display: inline-flex; align-items: center; gap: 8px; color: #128056; font-size: 15px; cursor: pointer; user-select: none; }
@@ -76,12 +77,13 @@
         </svg>
         <input
           id="pinInput"
-          type="password"
+          type="tel"
           inputmode="numeric"
           pattern="[0-9]*"
           maxlength="6"
-          autocomplete="one-time-code"
+          autocomplete="off"
           placeholder="6-Digit PIN"
+          class="pin-masked"
         />
       </div>
 
@@ -262,4 +264,3 @@
   </script>
 </body>
 </html>
-
