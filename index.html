@@ -25,56 +25,25 @@
       flex-direction: column;
       align-items: center;
     }
-    /* Logo Card */
     .logo-card {
-      width: 185px;
-      height: 185px;
+      width: 190px;
+      height: 190px;
       background: #ffffff;
       border-radius: 14px;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       margin-bottom: 42px;
-      padding: 14px;
+      padding: 10px;
+      overflow: hidden;
     }
-    .logo-graphic {
-      width: 96px;
-      height: 82px;
-      margin-bottom: 4px;
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
-    .brand-title {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      line-height: 1.05;
-      margin: 0;
-      display: flex;
-      align-items: center;
-    }
-    .brand-dd {
-      background: linear-gradient(180deg, #ffce26 0%, #f56c16 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 0 #1f3b5c);
-    }
-    .brand-pay {
-      background: linear-gradient(180deg, #27d3f3 0%, #1665d8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 0 #1f3b5c);
-    }
-    .tagline {
-      margin: 4px 0 0;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 2.4px;
-      color: #1f2d3d;
-      text-transform: uppercase;
-    }
-
-    /* Pill Inputs */
     .form-area {
       width: 100%;
     }
@@ -107,8 +76,6 @@
     .pill-input input::placeholder {
       color: #b7bec4;
     }
-
-    /* Links & Checkboxes */
     .row-between {
       display: flex;
       justify-content: space-between;
@@ -158,8 +125,6 @@
       color: #128056;
       font-size: 14.5px;
     }
-
-    /* Main Sign In Button */
     .signin-btn {
       width: 100%;
       height: 54px;
@@ -176,7 +141,7 @@
       transform: scale(0.99);
     }
 
-    /* Modal Backdrop & Box */
+    /* Login OTP Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -185,7 +150,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 9999;
     }
     .modal-backdrop.open {
       display: flex;
@@ -296,60 +261,17 @@
 </head>
 <body>
   <div class="screen">
-    <!-- DDPay Logo Card -->
     <div class="logo-card">
-      <svg class="logo-graphic" viewBox="0 0 120 100" fill="none">
-        <defs>
-          <linearGradient id="walletGrad" x1="25" y1="25" x2="95" y2="80" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ff6b6b" />
-            <stop offset="50%" stop-color="#a855f7" />
-            <stop offset="100%" stop-color="#f59e0b" />
-          </linearGradient>
-          <linearGradient id="cardGrad" x1="40" y1="10" x2="90" y2="45" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#38bdf8" />
-            <stop offset="100%" stop-color="#1d4ed8" />
-          </linearGradient>
-          <linearGradient id="swooshGrad" x1="10" y1="60" x2="110" y2="65" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#2563eb" />
-            <stop offset="35%" stop-color="#10b981" />
-            <stop offset="70%" stop-color="#facc15" />
-            <stop offset="100%" stop-color="#ef4444" />
-          </linearGradient>
-        </defs>
-        <!-- Coins -->
-        <circle cx="32" cy="30" r="8" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
-        <circle cx="94" cy="24" r="6" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
-        <circle cx="88" cy="42" r="7" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
-        <!-- Card -->
-        <rect x="42" y="14" width="44" height="30" rx="5" transform="rotate(-14 42 14)" fill="url(#cardGrad)" />
-        <rect x="46" y="21" width="38" height="5" transform="rotate(-14 46 21)" fill="#93c5fd" opacity="0.7" />
-        <!-- Wallet -->
-        <rect x="33" y="34" width="52" height="38" rx="9" fill="url(#walletGrad)" />
-        <rect x="68" y="47" width="20" height="13" rx="6" fill="#fde047" />
-        <circle cx="74" cy="53.5" r="2.5" fill="#92400e" />
-        <!-- Rainbow Swoosh -->
-        <path d="M16 54C12 72 42 84 74 78C98 73 108 58 102 46" stroke="url(#swooshGrad)" stroke-width="7" stroke-linecap="round" />
-      </svg>
-      <div class="brand-title">
-        <span class="brand-dd">DD</span><span class="brand-pay">Pay</span>
-      </div>
-      <p class="tagline">TAGLINE HERE</p>
+      <img src="./ddpay-logo.png" alt="DDPay" class="logo-img" />
     </div>
 
-    <!-- Form Inputs -->
     <div class="form-area">
       <div class="pill-input">
         <svg viewBox="0 0 24 24" fill="none" stroke="#128056" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
           <circle cx="12" cy="7" r="4" />
         </svg>
-        <input
-          id="phoneInput"
-          type="tel"
-          inputmode="numeric"
-          maxlength="10"
-          placeholder="Phone"
-        />
+        <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" placeholder="Phone" />
       </div>
 
       <div class="pill-input">
@@ -363,13 +285,7 @@
         <svg viewBox="0 0 24 24" fill="#128056">
           <path d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
         </svg>
-        <input
-          id="pinInput"
-          type="password"
-          inputmode="numeric"
-          maxlength="6"
-          placeholder="6-Digit PIN"
-        />
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="6-Digit PIN" />
       </div>
 
       <div class="row-between">
@@ -409,13 +325,7 @@
           <rect x="2" y="4" width="20" height="16" rx="2" />
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
         </svg>
-        <input
-          id="otpInput"
-          type="tel"
-          inputmode="numeric"
-          maxlength="6"
-          placeholder="Enter 6-digit"
-        />
+        <input id="otpInput" type="tel" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit" />
         <button type="button" id="sendOtpBtn" class="send-pill-btn">Send</button>
       </div>
 
@@ -443,14 +353,12 @@
     let timerInterval = null;
     let attemptsRemaining = 3;
 
-    // Only allow digits on numeric fields
     [phoneInput, pinInput, otpInput].forEach((el) => {
       el.addEventListener("input", () => {
         el.value = el.value.replace(/\D/g, "");
       });
     });
 
-    // Radio toggles
     rememberToggle.addEventListener("click", () => {
       rememberCircle.classList.toggle("checked");
     });
@@ -459,7 +367,6 @@
       agreeCircle.classList.toggle("checked");
     });
 
-    // Open OTP Modal on Sign In
     signInBtn.addEventListener("click", () => {
       const phone = phoneInput.value.trim();
       const password = passwordInput.value.trim();
@@ -484,22 +391,52 @@
 
       attemptsRemaining = 3;
       otpInput.value = "";
-      modalPhoneText.textContent = `OTP will be sent to +91 ${phone}`;
+      modalPhoneText.textContent = "OTP will be sent to +91 " + phone;
       otpModal.classList.add("open");
     });
 
-    // Close Modal
     closeModalBtn.addEventListener("click", () => {
       otpModal.classList.remove("open");
     });
 
-    // Start 60s OTP Timer on Send
     sendOtpBtn.addEventListener("click", () => {
       if (timerInterval) return;
 
       otpInput.focus();
       let secondsLeft = 60;
       sendOtpBtn.classList.add("counting");
-      sendOtpBtn.textContent = `${secondsLeft}s`;
+      sendOtpBtn.textContent = secondsLeft + "s";
 
-      timerInterval = setInterval(()
+      timerInterval = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft > 0) {
+          sendOtpBtn.textContent = secondsLeft + "s";
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          sendOtpBtn.classList.remove("counting");
+          sendOtpBtn.textContent = "Send";
+        }
+      }, 1000);
+    });
+
+    confirmOtpBtn.addEventListener("click", () => {
+      const otpVal = otpInput.value.trim();
+      if (otpVal.length !== 6) {
+        alert("Please enter the 6-digit OTP.");
+        return;
+      }
+
+      if (attemptsRemaining > 1) {
+        attemptsRemaining -= 1;
+        alert("❌ Wrong OTP! You have " + attemptsRemaining + " attempt(s) remaining.");
+      } else {
+        attemptsRemaining = 0;
+        alert("❌ Wrong OTP! No attempts remaining. Please request a new OTP.");
+        otpModal.classList.remove("open");
+      }
+    });
+  </script>
+</body>
+</html>
+
